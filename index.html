@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's Bake Time | Luxury Homemade Cakes</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink:#d99b9d;
+  --rose:#b96f78;
+  --cream:#fff9f3;
+  --dark:#34272b;
+  --muted:#88777a;
+  --white:#fff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:var(--cream);
+}
+
+button,a {
+  font-family:inherit;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.navbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,249,243,.96);
+  backdrop-filter:blur(15px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 7%;
+  border-bottom:1px solid #f0e3df;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.brand h2 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:#9d6268;
+}
+
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav-links a:hover {
+  color:var(--rose);
+}
+
+.nav-btn,.primary-btn {
+  background:var(--rose);
+  color:white;
+  padding:12px 23px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-btn:hover,.primary-btn:hover {
+  background:var(--dark);
+  transform:translateY(-2px);
+}
+
+.menu-toggle {
+  display:none;
+  font-size:27px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:590px;
+  padding:75px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  background:
+  radial-gradient(circle at 85% 20%,#f6ded9 0%,transparent 35%),
+  linear-gradient(120deg,#fff9f3,#f9e9e5);
+  overflow:hidden;
+}
+
+.hero-content {
+  max-width:550px;
+}
+
+.eyebrow {
+  color:var(--rose);
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6vw,76px);
+  line-height:1.12;
+  font-weight:500;
+}
+
+.hero h1 span {
+  color:var(--rose);
+  font-style:italic;
+}
+
+.hero p {
+  margin:22px 0 30px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:15px;
+  max-width:430px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.secondary-btn {
+  padding:12px 23px;
+  border:1px solid var(--rose);
+  color:var(--rose);
+  border-radius:30px;
+  transition:.3s;
+}
+
+.secondary-btn:hover {
+  background:var(--rose);
+  color:white;
+}
+
+.hero-art {
+  width:380px;
+  height:380px;
+  border-radius:50%;
+  background:#f1d4ce;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  flex-shrink:0;
+  box-shadow:0 20px 65px #bd8d8d35;
+}
+
+.hero-art img {
+  width:78%;
+  height:78%;
+  object-fit:cover;
+  border-radius:50%;
+  border:8px solid white;
+}
+
+.hero-decoration {
+  position:absolute;
+  font-size:35px;
+}
+
+.deco-one {top:10px;right:10px;}
+.deco-two {bottom:20px;left:0;}
+
+.trust-bar {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:50px;
+  padding:25px 5%;
+  background:#fff;
+  border-bottom:1px solid #f1e6e1;
+}
+
+.trust-item {
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+}
+
+.trust-item span {
+  display:block;
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+section {
+  padding:85px 8%;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-heading small {
+  color:var(--rose);
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  font-weight:500;
+  margin:12px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.category-card {
+  padding:30px 15px;
+  background:white;
+  border-radius:15px;
+  text-align:center;
+  border:1px solid #f0e4df;
+  transition:.3s;
+}
+
+.category-card:hover {
+  transform:translateY(-7px);
+  box-shadow:0 15px 35px #8c59601a;
+}
+
+.category-icon {
+  font-size:48px;
+  margin-bottom:15px;
+}
+
+.category-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.category-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.products-section {
+  background:#fff;
+}
+
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:35px;
+}
+
+.filter-btn {
+  border:1px solid #ead8d5;
+  padding:10px 20px;
+  background:white;
+  border-radius:25px;
+  cursor:pointer;
+  color:var(--dark);
+  transition:.3s;
+}
+
+.filter-btn.active,.filter-btn:hover {
+  background:var(--rose);
+  color:white;
+  border-color:var(--rose);
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.product-card {
+  background:var(--cream);
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #f0e6e1;
+  transition:.3s;
+}
+
+.product-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #8c596018;
+}
+
+.product-visual {
+  height:225px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#f9e8e3,#f5d7d3);
+  font-size:105px;
+}
+
+.product-card:nth-child(2) .product-visual {
+  background:linear-gradient(145deg,#e9e1f3,#f6e5e8);
+}
+
+.product-card:nth-child(3) .product-visual {
+  background:linear-gradient(145deg,#f6e7d1,#f5d7c7);
+}
+
+.product-card:nth-child(4) .product-visual {
+  background:linear-gradient(145deg,#f4dce5,#f8e8ed);
+}
+
+.product-card:nth-child(5) .product-visual {
+  background:linear-gradient(145deg,#e9e8dd,#f4e6ce);
+}
+
+.product-card:nth-child(6) .product-visual {
+  background:linear-gradient(145deg,#e6d9cf,#f8e5dc);
+}
+
+.product-info {
+  padding:22px;
+}
+
+.product-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.product-info p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  min-height:43px;
+}
+
+.product-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:17px;
+}
+
+.product-bottom span {
+  color:var(--rose);
+  font-size:12px;
+  font-weight:700;
+}
+
+.order-btn {
+  padding:10px 16px;
+  background:var(--dark);
+  color:white;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:12px;
+  transition:.3s;
+}
+
+.order-btn:hover {
+  background:var(--rose);
+}
+
+.about {
+  background:#f8eae5;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:60px;
+}
+
+.about-logo {
+  background:white;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 45px #ad74751a;
+}
+
+.about-logo img {
+  width:100%;
+  max-width:300px;
+  border-radius:50%;
+}
+
+.about-content h2 {
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  font-weight:500;
+  line-height:1.2;
+  margin:15px 0;
+}
+
+.about-content h2 span {
+  color:var(--rose);
+  font-style:italic;
+}
+
+.about-content p {
+  font-size:14px;
+  line-height:2;
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.about-points {
+  margin:22px 0;
+  display:grid;
+  gap:13px;
+}
+
+.about-points div {
+  font-size:14px;
+  font-weight:600;
+}
+
+.locations {
+  background:white;
+}
+
+.location-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.location-card {
+  padding:35px;
+  border:1px solid #eee0da;
+  border-radius:15px;
+  background:var(--cream);
+}
+
+.location-card .location-icon {
+  font-size:30px;
+}
+
+.location-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin:12px 0;
+}
+
+.location-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.order-section {
+  background:linear-gradient(120deg,#a96370,#d99b9d);
+  color:white;
+  text-align:center;
+}
+
+.order-section h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,5vw,52px);
+  font-weight:500;
+}
+
+.order-section p {
+  margin:15px 0 28px;
+  font-size:14px;
+  line-height:1.8;
+  color:#fff0ef;
+}
+
+.order-section .primary-btn {
+  background:white;
+  color:var(--rose);
+}
+
+.order-section .primary-btn:hover {
+  background:var(--dark);
+  color:white;
+}
+
+footer {
+  background:#302428;
+  color:white;
+  padding:50px 8% 20px;
+}
+
+.footer-main {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:35px;
+}
+
+.footer-brand {
+  max-width:330px;
+}
+
+.footer-brand h2 {
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  color:#e4b0ac;
+}
+
+.footer-brand p {
+  color:#c7b8b9;
+  font-size:13px;
+  line-height:1.8;
+  margin-top:13px;
+}
+
+.footer-links h3 {
+  color:#e4b0ac;
+  margin-bottom:15px;
+  font-size:15px;
+}
+
+.footer-links a {
+  display:block;
+  color:#c7b8b9;
+  font-size:13px;
+  margin:10px 0;
+}
+
+.footer-links a:hover {
+  color:white;
+}
+
+.copyright {
+  text-align:center;
+  padding-top:20px;
+  border-top:1px solid #54464a;
+  color:#a99a9d;
+  font-size:11px;
+}
+
+.floating-order {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:90;
+  padding:14px 19px;
+  border-radius:30px;
+  background:#a96370;
+  color:white;
+  box-shadow:0 5px 20px #0002;
+  font-size:13px;
+  font-weight:700;
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:var(--cream);
+    flex-direction:column;
+    padding:25px;
+    gap:23px;
+    border-bottom:1px solid #eee;
+  }
+
+  .nav-links.show {display:flex;}
+  .menu-toggle {display:block;}
+  .hero {flex-direction:column;text-align:center;padding:65px 6%;}
+  .hero-content {display:flex;align-items:center;flex-direction:column;}
+  .hero-art {width:290px;height:290px;}
+  .categories {grid-template-columns:repeat(2,1fr);}
+  .product-grid {grid-template-columns:repeat(2,1fr);}
+  .about {grid-template-columns:1fr;text-align:center;}
+  .location-grid {grid-template-columns:1fr;}
+}
+
+@media(max-width:500px) {
+  section {padding:65px 5%;}
+  .navbar {padding:12px 5%;}
+  .brand h2 {font-size:19px;}
+  .brand img {width:42px;height:42px;}
+  .hero {min-height:auto;}
+  .hero h1 {font-size:44px;}
+  .hero-art {width:255px;height:255px;}
+  .trust-bar {gap:22px;}
+  .trust-item {font-size:11px;}
+  .section-heading h2 {font-size:34px;}
+  .product-grid {grid-template-columns:1fr 1fr;gap:12px;}
+  .product-visual {height:145px;font-size:68px;}
+  .product-info {padding:13px;}
+  .product-info h3 {font-size:17px;}
+  .product-info p {font-size:11px;}
+  .product-bottom {gap:5px;align-items:flex-start;flex-direction:column;}
+  .order-btn {width:100%;}
+  .category-card {padding:23px 9px;}
+  .category-icon {font-size:37px;}
+  .about-content h2 {font-size:35px;}
+  .location-card {padding:25px;}
+  .floating-order {right:12px;bottom:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="#home" class="brand">
+    <img src="data:image/jpeg;base64,LOGO_BASE64" alt="It's Bake Time Logo">
+    <div>
+      <h2>It's Bake Time</h2>
+      <small>HOMEMADE WITH LOVE</small>
+    </div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#about">About Us</a>
+    <a href="#locations">Locations</a>
+    <a href="#contact" class="nav-btn">Order Now</a>
+  </nav>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">BAKED FRESH • MADE WITH LOVE</div>
+
+    <h1>Every Bite is a <span>Little Celebration.</span></h1>
+
+    <p>
+      From dreamy cakes to delicious cupcakes and chocolates,
+      make every occasion extra special with our homemade creations.
+      Every cake is prepared with love and care.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#menu" class="primary-btn">Explore Our Menu ↗</a>
+      <a href="#about" class="secondary-btn">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <img src="data:image/jpeg;base64,LOGO_BASE64" alt="It's Bake Time">
+    <span class="hero-decoration deco-one">✿</span>
+    <span class="hero-decoration deco-two">♡</span>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><span>🎂</span>Custom Cakes</div>
+  <div class="trust-item"><span>🍰</span>Freshly Baked</div>
+  <div class="trust-item"><span>💗</span>Made With Love</div>
+  <div class="trust-item"><span>🌱</span>100% Eggless</div>
+</div>
+
+<section id="categories">
+  <div class="section-heading">
+    <small>A LITTLE SOMETHING FOR EVERYONE</small>
+    <h2>Explore Our Categories</h2>
+    <p>Sweet creations for your sweetest moments.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category-card">
+      <div class="category-icon">🎂</div>
+      <h3>Celebration Cakes</h3>
+      <p>Beautiful cakes for birthdays and special occasions.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">🧁</div>
+      <h3>Cupcakes</h3>
+      <p>Little bites of happiness with delicious flavours.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">🍫</div>
+      <h3>Brownies</h3>
+      <p>Rich, chocolatey and absolutely irresistible.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">🎁</div>
+      <h3>Gift Hampers</h3>
+      <p>Thoughtful sweet surprises for your loved ones.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="products-section" id="menu">
+
+  <div class="section-heading">
+    <small>MADE TO MAKE YOU SMILE</small>
+    <h2>Our Sweet Collection</h2>
+    <p>Find your favourite treat and make it yours.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('cakes',this)">Cakes</button>
+    <button class="filter-btn" onclick="filterProducts('cupcakes',this)">Cupcakes</button>
+    <button class="filter-btn" onclick="filterProducts('brownies',this)">Brownies</button>
+    <button class="filter-btn" onclick="filterProducts('hampers',this)">Hampers</button>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" data-category="cakes">
+      <div class="product-visual">🎂</div>
+      <div class="product-info">
+        <h3>Birthday Cakes</h3>
+        <p>Make birthdays unforgettable with a beautiful custom cake.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Birthday Cake')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="cakes">
+      <div class="product-visual">🍰</div>
+      <div class="product-info">
+        <h3>Theme Cakes</h3>
+        <p>Creative and personalised cakes made for your special theme.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Theme Cake')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="cakes">
+      <div class="product-visual">🍫</div>
+      <div class="product-info">
+        <h3>Chocolate Cakes</h3>
+        <p>For all the chocolate lovers. Rich and delicious creations.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Chocolate Cake')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="cupcakes">
+      <div class="product-visual">🧁</div>
+      <div class="product-info">
+        <h3>Delicious Cupcakes</h3>
+        <p>Soft, fluffy and beautifully decorated little treats.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Cupcakes')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="brownies">
+      <div class="product-visual">🍫</div>
+      <div class="product-info">
+        <h3>Chocolate Brownies</h3>
+        <p>Perfectly baked chocolate goodness for every craving.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Brownies')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hampers">
+      <div class="product-visual">🎁</div>
+      <div class="product-info">
+        <h3>Sweet Hampers</h3>
+        <p>Specially arranged gifting options for your loved ones.</p>
+        <div class="product-bottom">
+          <span>Custom Order</span>
+          <button class="order-btn" onclick="order('Gift Hamper')">Enquire ↗</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+
+  <div class="about-logo">
+    <img src="data:image/jpeg;base64,LOGO_BASE64" alt="It's Bake Time Logo">
+  </div>
+
+  <div class="about-content">
+    <div class="eyebrow">A LITTLE ABOUT US</div>
+
+    <h2>Sweetness Made With <span>Love.</span></h2>
+
+    <p>
+      Welcome to It's Bake Time, where every creation is made
+      to bring happiness to your celebrations.
+    </p>
+
+    <p>
+      Whether it's a birthday, anniversary, special event or
+      simply a sweet craving, we create cakes and treats to
+      make your moments memorable.
+    </p>
+
+    <div class="about-points">
+      <div>♡ 100% Eggless Creations</div>
+      <div>♡ Customised Cakes & Designs</div>
+      <div>♡ Cakes, Cupcakes & Chocolates</div>
+      <div>♡ Made With Love & Care</div>
+    </div>
+
+    <a href="#contact" class="primary-btn">Let's Make It Special ↗</a>
+  </div>
+
+</section>
+
+<section class="locations" id="locations">
+  <div class="section-heading">
+    <small>COME SAY HELLO</small>
+    <h2>Find Us Here</h2>
+    <p>Serving sweetness at our locations.</p>
+  </div>
+
+  <div class="location-grid">
+
+    <div class="location-card">
+      <div class="location-icon">📍</div>
+      <h3>Surat</h3>
+      <p>Skywalk, Utran, Surat, Gujarat.</p>
+    </div>
+
+    <div class="location-card">
+      <div class="location-icon">📍</div>
+      <h3>Mumbai</h3>
+      <p>Mira Road East, Mumbai, Maharashtra.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="order-section" id="contact">
+  <h2>Have a Sweet Celebration Coming Up?</h2>
+  <p>
+    Let's create something special for your occasion.<br>
+    Get in touch with us for custom orders and enquiries.
+  </p>
+  <a href="https://www.instagram.com/its_baketime.___/"
+     target="_blank" class="primary-btn">
+    Order Through Instagram ↗
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <h2>It's Bake Time ♡</h2>
+      <p>
+        Making your special moments sweeter with homemade,
+        freshly prepared and 100% eggless creations.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#locations">Our Locations</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Connect With Us</h3>
+      <a href="https://www.instagram.com/its_baketime.___/" target="_blank">Instagram ↗</a>
+      <a href="#contact">Custom Orders</a>
+      <a href="#locations">Visit Us</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 It's Bake Time. All Rights Reserved. Made with ♡
+  </div>
+</footer>
+
+<a href="#contact" class="floating-order">🎂 Order Now</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('show');
+  });
+});
+
+function filterProducts(category,button) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    if(category === 'all' || card.dataset.category === category) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function order(product) {
+  const message = `Hi! I am interested in ordering ${product} from It's Bake Time. Please share the available options and pricing.`;
+
+  const url = 'https://www.instagram.com/its_baketime.___/';
+
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
